@@ -34,7 +34,7 @@ nav{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:cen
 <style>
 #incentives{background:var(--pale);margin:var(--gap);padding-block:clamp(32px,4vw,52px)}#incentives .in{display:flex;flex-wrap:wrap;gap:22px 60px;align-items:center;justify-content:space-between}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.u .inc{font-weight:500;font-size:20px}
 </style>
-<section id="incentives"><div class="in"><div><h2>Builder incentives available</h2></div><a class="btn" href="mailto:adamcobb@windermere.com?subject=Cascadian%20Vu%C3%A8%20builder%20incentives&amp;body=Hi%20Adam%2C%0D%0A%0D%0APlease%20send%20me%20more%20information%20about%20the%20builder%20incentives%20at%20Cascadian%20Vu%C3%A8.%0D%0A%0D%0AName%3A%0D%0APhone%3A%0D%0AHome%20I%27m%20interested%20in%3A%0D%0A">Request more info</a></div></section>
+<section id="incentives"><div class="in"><div><h2>Builder incentives available</h2></div><a class="btn" data-ask href="https://form.jotform.com/263646768409068" target="_blank" rel="noopener">Request more info</a></div></section>
 
 <style>
 .scroll{overflow-x:auto}.sm{display:block;width:100%;min-width:760px;font-family:inherit}
@@ -80,6 +80,10 @@ nav{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:cen
 <ul class="rd"><li>I-5</li><li>I-405</li><li>Highway 99</li><li>Mukilteo Speedway</li></ul></div></section>
 
 </main>
+<style>
+#req{border:0;padding:0;margin:auto;background:#fff;width:min(680px,96vw);height:min(900px,94dvh);overflow:hidden}#req[open]{display:flex;flex-direction:column}#req::backdrop{background:#1a1a1ae0}#req>div{display:flex;align-items:center;gap:16px;padding:10px 14px 10px 20px;background:var(--teal)}#req p{flex:1}#req button{font:500 16px Jost,Futura,sans-serif;min-height:44px;padding:0 16px;border:0;background:var(--ink);color:#fff;cursor:pointer}#req iframe{flex:1;width:100%;border:0}
+</style>
+<dialog id="req" aria-label="Request pricing and incentives"><div><p>Or call Adam at <a href="tel:+12068549454">206-854-9454</a></p><button type="button">Close</button></div></dialog>
 <dialog id="big" aria-label="Photo"><img alt=""><div><p></p><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button><button type="button" data-d="0">Close</button></div></dialog>
 <main id="unit" hidden tabindex="-1"></main>
 <style>
@@ -114,9 +118,9 @@ const feat={C:[['A stone fireplace, floor to ceiling','The gas fireplace anchors
 A:[['Five bedrooms on three levels','One bedroom on the lower level, one on the main level and three upstairs, including the primary suite.'],['An all-white kitchen','Quartz countertops, Aristokraft shaker cabinets, stainless appliances, an island and a walk-in pantry.'],['A covered deck off the great room','Step outside from the main level, next to the stone-accented gas fireplace.'],['A lower suite with a wet bar','Set it up for guests, movie nights or family who stay a while.']]};
 const spec=p=>`<div class="spec">${[[p.sq,'sq ft'],[p.bd,'bedrooms'],[p.ba,'baths'],...(p.den?[[1,'den']]:[]),[2,'car garage']].map(([a,b])=>`<span><b style="color:var(--ink)">${a}</b>${b}</span>`).join('')}</div>`;
 const levels=k=>`<div class="lv" tabindex="0" aria-label="Plan ${k} levels">${['Lower','Main','Upper'].map(l=>`<figure><figcaption>${l} level</figcaption><img src="${k.toLowerCase()}-${l.toLowerCase()}.webp" alt="Plan ${k}, ${l.toLowerCase()} level floor plan"></figure>`).join('')}</div>`;
-const ask=h=>'mailto:adamcobb@windermere.com?subject='+encodeURIComponent(`Home ${h.n} at Cascadian Vuè: builder incentives`)+'&body='+encodeURIComponent(`Hi Adam,\r\n\r\nPlease send me more information about home ${h.n} (${h.n} 160th Place SE) and the builder incentives.\r\n\r\nName:\r\nPhone:\r\n`);
+const ask=h=>'https://form.jotform.com/263646768409068?dropdown3='+encodeURIComponent(`Home ${h.n}, Plan ${h.plan}`);
 const unit=n=>{const h=by(n),p=plans[h.plan],s=h.st;const other=sale.filter(x=>x.n!=n);
-$('unit').innerHTML=`<a class="bk" href="#homes">Back to all homes</a><div class="u ${s=='sold'?'sold':''}"><i aria-hidden="true">${h.n}</i><div><span class="cap">Home ${h.n}, Plan ${h.plan}</span><h1>${h.n} 160th Place SE</h1><span>Bothell, WA 98012</span><span>${face(h)}-facing front door</span><p class="p">${cost(h)}</p>${s=='sale'?`<span class="inc">Builder incentives available</span><p class="acts"><a class="btn" href="${ask(h)}">Request more info</a><a class="btn line" href="${tour}">Book a tour</a></p>`:s=='ask'?'<span>Call Adam at <a href="tel:+12068549454">206-854-9454</a></span>':''}</div></div>`+
+$('unit').innerHTML=`<a class="bk" href="#homes">Back to all homes</a><div class="u ${s=='sold'?'sold':''}"><i aria-hidden="true">${h.n}</i><div><span class="cap">Home ${h.n}, Plan ${h.plan}</span><h1>${h.n} 160th Place SE</h1><span>Bothell, WA 98012</span><span>${face(h)}-facing front door</span><p class="p">${cost(h)}</p>${s=='sale'?`<span class="inc">Builder incentives available</span><p class="acts"><a class="btn" data-ask="Home ${h.n}, Plan ${h.plan}" href="${ask(h)}" target="_blank" rel="noopener">Request more info</a><a class="btn line" href="${tour}">Book a tour</a></p>`:s=='ask'?'<span>Call Adam at <a href="tel:+12068549454">206-854-9454</a></span>':''}</div></div>`+
 (h.photos?.length?`<div class="ph">${h.photos.map(([f,c],i)=>`<button type="button" data-i="${i}" aria-label="Enlarge photo: ${c}"><img src="${f}" alt="${c}, home ${h.n}"></button>`).join('')}</div>`:'')+
 `<section style="padding-block:44px"><div class="in">${spec(p)}</div></section>`+
 (s!='sold'&&feat[h.plan]?`<section style="padding-top:20px"><div class="in"><div class="hd"><h2>Inside home ${h.n}</h2></div><div class="fin">${feat[h.plan].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div></div></section>`:'')+
@@ -129,12 +133,14 @@ const show=k=>{const p=plans[k];document.querySelectorAll('#tabs button').forEac
 $('plan').innerHTML=`<p class="more">Plan ${k} has ${p.ba} baths${p.den?' and a den':''}. Built as homes ${homes.filter(h=>h.plan==k).map(h=>h.n).sort((a,b)=>a-b).join(', ').replace(/, (\d+)$/,' and $1')}${out(k)?', all sold':''}.</p>`+levels(k)};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
 $('tabs').addEventListener('keydown',e=>{const o=['A','B','C'],i=o.indexOf(e.target.dataset.k),d={ArrowRight:1,ArrowLeft:2}[e.key];if(d){const k=o[(i+d)%3];show(k);$('t'+k).focus()}});
+const R=$('req');document.addEventListener('click',e=>{const a=e.target.closest('a[data-ask]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();R.querySelector('iframe')?.remove();const f=document.createElement('iframe');f.title='Request pricing and incentives';f.src=a.href;R.append(f);R.showModal()});
+R.addEventListener('click',e=>{if(e.target==R||e.target.closest('button'))R.close()});
 const D=$('big');let set=[],at=0;const pic=i=>{at=(i+set.length)%set.length;const[f,c]=set[at];D.querySelector('img').src=f;D.querySelector('img').alt=c;D.querySelector('p').textContent=c};
 const site=[["site-lake.webp", "Aerial view toward Martha Lake and the mountains"], ["site-aerial.webp", "The community from above"], ["site-open-space.webp", "Open space with benches"]];const vb=site.map(([f,c],i)=>`<button type="button" data-i="${i}" aria-label="Enlarge photo: ${c}"><img src="${f}" alt="${c}"></button>`);$('vw').innerHTML=vb.join('');
 document.addEventListener('click',e=>{const b=e.target.closest('.ph button,.vw button');if(b){set=b.closest('.vw')?site:by(location.hash.replace('#home-','')).photos;pic(+b.dataset.i);D.showModal()}});
 D.addEventListener('click',e=>{const d=e.target.dataset?.d;if(d=='0'||e.target==D)D.close();else if(d)pic(at+ +d)});
 D.addEventListener('keydown',e=>{if(e.key=='ArrowRight')pic(at+1);if(e.key=='ArrowLeft')pic(at-1)});
-const route=()=>{if($('big').open)$('big').close();const g=location.hash.slice(1),m=g.match(/^home-(\d+)$/),on=m&&by(m[1]),pl=g.match(/^plan-([abc])$/);
+const route=()=>{if($('big').open)$('big').close();if(R.open)R.close();const g=location.hash.slice(1),m=g.match(/^home-(\d+)$/),on=m&&by(m[1]),pl=g.match(/^plan-([abc])$/);
 $('site').hidden=$('top').hidden=!!on;$('unit').hidden=!on;
 if(on){unit(m[1]);scrollTo({top:0,behavior:'instant'});$('unit').focus({preventScroll:true});return}
 if(pl){show(pl[1].toUpperCase());$('plans').scrollIntoView()}else if(g)$(g)?.scrollIntoView();else scrollTo(0,0)};
