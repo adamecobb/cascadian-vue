@@ -70,7 +70,7 @@ nav{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:cen
 .vw.two{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;margin-top:var(--gap);aspect-ratio:auto}.vw.two button{grid-row:auto;aspect-ratio:16/9}
 @media(max-width:700px){.vw,.vw.two{grid-template-columns:minmax(0,1fr);grid-template-rows:none;aspect-ratio:auto}.vw button{aspect-ratio:3/2}.vw button:first-child{grid-row:auto}}
 </style>
-<section id="views" style="padding-bottom:0"><div class="in hd"><h2>Tall evergreens, a lake nearby</h2><p class="lede">One street of twelve homes, with a shared open space at the entrance and Martha Lake just to the west.</p></div><div class="vw" id="vw"></div><div class="vw two" id="vw2"></div></section>
+<section id="views" style="padding-bottom:0"><div class="in hd"><h2>Tall evergreens, a lake nearby</h2><p class="lede">One street of twelve homes, with a shared open space at the entrance and Martha Lake just to the west.</p></div><div class="vw" id="vw"></div></section>
 <style>
 #location{background:#fff}#location .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:start}.rd{list-style:none;padding:0;border-top:1.5px solid var(--ink)}.rd li{padding:16px 0;border-bottom:1px solid #b5cfd3;font-size:24px;font-weight:500}
 #location .btn{margin-top:24px;color:var(--ink)}#location .btn:hover{background:#fff}@media(max-width:760px){#location{background:#fff}#location .g{grid-template-columns:minmax(0,1fr)}}
@@ -123,7 +123,7 @@ $('plan').innerHTML=spec(p)+`<p>Homes ${homes.filter(h=>h.plan==k).map(h=>h.n).s
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
 $('tabs').addEventListener('keydown',e=>{const o=['A','B','C'],i=o.indexOf(e.target.dataset.k),d={ArrowRight:1,ArrowLeft:2}[e.key];if(d){const k=o[(i+d)%3];show(k);$('t'+k).focus()}});
 const D=$('big');let set=[],at=0;const pic=i=>{at=(i+set.length)%set.length;const[f,c]=set[at];D.querySelector('img').src=f;D.querySelector('img').alt=c;D.querySelector('p').textContent=c};
-const site=[["site-lake.webp", "Aerial view toward Martha Lake and the mountains"], ["site-aerial.webp", "The community from above"], ["site-open-space.webp", "Open space with benches"], ["site-east.webp", "Looking east toward the Cascades"], ["site-lake-2.webp", "Looking west over Martha Lake"]];const vb=site.map(([f,c],i)=>`<button type="button" data-i="${i}" aria-label="Enlarge photo: ${c}"><img src="${f}" alt="${c}"></button>`);$('vw').innerHTML=vb.slice(0,3).join('');$('vw2').innerHTML=vb.slice(3).join('');
+const site=[["site-lake.webp", "Aerial view toward Martha Lake and the mountains"], ["site-aerial.webp", "The community from above"], ["site-open-space.webp", "Open space with benches"]];const vb=site.map(([f,c],i)=>`<button type="button" data-i="${i}" aria-label="Enlarge photo: ${c}"><img src="${f}" alt="${c}"></button>`);$('vw').innerHTML=vb.join('');
 document.addEventListener('click',e=>{const b=e.target.closest('.ph button,.vw button');if(b){set=b.closest('.vw')?site:by(location.hash.replace('#home-','')).photos;pic(+b.dataset.i);D.showModal()}});
 D.addEventListener('click',e=>{const d=e.target.dataset?.d;if(d=='0'||e.target==D)D.close();else if(d)pic(at+ +d)});
 D.addEventListener('keydown',e=>{if(e.key=='ArrowRight')pic(at+1);if(e.key=='ArrowLeft')pic(at-1)});
